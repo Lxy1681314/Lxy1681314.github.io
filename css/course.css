@@ -1,37 +1,271 @@
-/* 帝王紫 · 刘祥榆的个人博客 */
+/* 帝王紫 · 影像版 —— 刘祥榆的劳动教育课程博客 */
+
 :root {
   --global-bg: #f4eef9;
   --card-bg: #fffdfd;
   --font-color: #2e1a42;
   --theme-color: #6a2c91;
+  --imperial-gold: #d4af37;
+  --mark-bg: rgba(27, 9, 46, .32);
 }
-body { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
-#page-header { background-color: #3b115c; }
-#page-header.full_page { background-position: center center; }
+
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  letter-spacing: .015em;
+}
+
+/* ---------- 首屏头图与导航 ---------- */
+#page-header {
+  background-color: #3b115c;
+  background-position: center center;
+}
+
+#page-header.full_page {
+  background-position: center 42%;
+}
+
+#page-header.full_page:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 160px;
+  background: linear-gradient(to bottom, transparent, rgba(244, 238, 249, .85));
+  pointer-events: none;
+}
+
 #page-header #site-title {
-  letter-spacing: .12em;
+  letter-spacing: .14em;
   font-weight: 700;
   color: #fff7e6;
-  text-shadow: 0 2px 18px rgba(232, 200, 122, .32);
+  text-shadow: 0 2px 24px rgba(27, 9, 46, .7), 0 0 40px rgba(212, 175, 55, .3);
 }
-#page-header #site-subtitle { letter-spacing: .28em; color: #f0d68a; }
-#nav { background: rgba(30, 8, 51, .42); }
-#nav .site-name { letter-spacing: .08em; color: #fdf6e8; }
-.card-widget, .recent-post-item, #post, #page, #archive, #category, #tag {
+
+#page-header #site-subtitle {
+  letter-spacing: .3em;
+  color: #f5dd9a;
+  text-shadow: 0 1px 12px rgba(27, 9, 46, .75);
+}
+
+#nav {
+  background: rgba(30, 8, 51, .58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212, 175, 55, .35);
+}
+
+#nav .site-name {
+  letter-spacing: .08em;
+  color: #fdf6e8;
+}
+
+#nav .menu-navbar-nav a {
+  letter-spacing: .06em;
+}
+
+/* ---------- 卡片与文章封面 ---------- */
+.card-widget,
+.recent-post-item,
+#post,
+#page,
+#archive,
+#category,
+#tag {
   border: 1px solid rgba(106, 44, 145, .14);
-  border-radius: 14px !important;
-  box-shadow: 0 6px 24px rgba(59, 17, 92, .05);
+  border-radius: 16px !important;
+  box-shadow: 0 8px 28px rgba(59, 17, 92, .06);
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
 }
-.recent-post-item .post-title { color: #3b115c; font-weight: 650; }
-.recent-post-item .post-title:hover { color: #8b3fb8; }
-#article-container { line-height: 2; }
-#article-container h2 { border-bottom: 2px solid #d4af37; color: #3b115c; }
-.card-info-avatar img { border: 3px solid #d4af37; }
-.author-info-name { color: #3b115c; font-weight: 700; }
-#footer { background-color: #2c0d45; color: #e8d9f0; }
+
+.recent-post-item:hover {
+  border-color: rgba(212, 175, 55, .5);
+  box-shadow: 0 16px 40px rgba(59, 17, 92, .14);
+  transform: translateY(-3px);
+}
+
+.recent-post-item .post_cover,
+.recent-post-item .cover {
+  overflow: hidden;
+}
+
+.recent-post-item .post_cover img,
+.recent-post-item .cover img {
+  transition: transform .6s cubic-bezier(.22, .61, .36, 1);
+}
+
+.recent-post-item:hover .post_cover img,
+.recent-post-item:hover .cover img {
+  transform: scale(1.045);
+}
+
+.recent-post-item .post-title {
+  color: #3b115c;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+
+.recent-post-item .post-title:hover {
+  color: #8b3fb8;
+}
+
+.post-meta, .article-meta {
+  color: #7b6590;
+}
+
+/* ---------- 侧栏与作者卡 ---------- */
+.card-info-avatar img {
+  border: 3px solid var(--imperial-gold);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, .14);
+}
+
+.author-info-name {
+  color: #3b115c;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.card-announcement .card-announcement-body {
+  border-left: 3px solid var(--imperial-gold);
+  padding-left: .8em;
+}
+
+/* ---------- 正文排版 ---------- */
+#article-container {
+  line-height: 1.95;
+  color: #332046;
+}
+
+#article-container h2 {
+  border-bottom: 2px solid var(--imperial-gold);
+  color: #3b115c;
+  padding-bottom: .35em;
+  letter-spacing: .03em;
+}
+
+#article-container h3 {
+  color: #6a2c91;
+}
+
+#article-container blockquote {
+  border-left: 4px solid var(--imperial-gold);
+  background: rgba(106, 44, 145, .05);
+  border-radius: 0 10px 10px 0;
+}
+
+#article-container img {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(59, 17, 92, .12);
+}
+
+#article-container table th {
+  background: rgba(106, 44, 145, .08);
+  color: #3b115c;
+}
+
+#article-container table tr:nth-child(even) {
+  background: rgba(106, 44, 145, .03);
+}
+
+#article-container hr {
+  border-top: 1px solid rgba(212, 175, 55, .45);
+}
+
+/* 图集 */
+.gallery-items img {
+  border-radius: 12px !important;
+  border: 1px solid rgba(212, 175, 55, .35);
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.gallery-items img:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(59, 17, 92, .2);
+}
+
+/* ---------- 底部按钮与页脚 ---------- */
+#rightside > div > button,
+#rightside-config-hide button,
+#rightside-config-show button {
+  border: 1px solid rgba(212, 175, 55, .35);
+}
+
+#footer {
+  background: linear-gradient(135deg, #2c0d45 0%, #3b115c 55%, #2c0d45 100%);
+  color: #e8d9f0;
+  border-top: 2px solid rgba(212, 175, 55, .45);
+}
+
+#footer .footer-before {
+  border-bottom: 1px solid rgba(212, 175, 55, .22);
+}
+
+/* 大表格横向滚动，避免撑破卡片 */
 .sample-table { max-width: 100%; overflow-x: auto; }
 .sample-table table { table-layout: fixed; width: 100%; font-size: .75rem; }
 .sample-table th, .sample-table td { overflow-wrap: anywhere; padding: .25em !important; }
+
+/* ---------- 暗夜紫模式 ---------- */
+[data-theme='dark'] {
+  --global-bg: #140b1f;
+  --card-bg: #211432;
+  --sidebar-bg: #211432;
+  --font-color: #e8dcf2;
+  --text-highlight-color: #fff4d6;
+  --light-grey: rgba(240, 228, 250, .72);
+  --dark-grey: rgba(240, 228, 250, .2);
+  --white: rgba(250, 244, 255, .92);
+  --mark-bg: rgba(12, 5, 22, .48);
+  --blockquote-bg: #2b1a40;
+  --hr-border: rgba(212, 175, 55, .35);
+  --scrollbar-color: #6a2c91;
+}
+
+[data-theme='dark'] #nav {
+  background: rgba(20, 11, 31, .72);
+  border-bottom: 1px solid rgba(212, 175, 55, .3);
+}
+
+[data-theme='dark'] #page-header.full_page:after {
+  background: linear-gradient(to bottom, transparent, rgba(20, 11, 31, .9));
+}
+
+[data-theme='dark'] .recent-post-item .post-title,
+[data-theme='dark'] #article-container h2,
+[data-theme='dark'] #article-container h3,
+[data-theme='dark'] .author-info-name {
+  color: #f3e7fb;
+}
+
+[data-theme='dark'] #article-container {
+  color: #e3d5ef;
+}
+
+[data-theme='dark'] #article-container table th {
+  background: rgba(139, 63, 184, .18);
+  color: #f3e7fb;
+}
+
+[data-theme='dark'] #article-container blockquote {
+  background: rgba(106, 44, 145, .16);
+}
+
+[data-theme='dark'] .card-widget,
+[data-theme='dark'] .recent-post-item,
+[data-theme='dark'] #post,
+[data-theme='dark'] #page {
+  border-color: rgba(212, 175, 55, .18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+}
+
+[data-theme='dark'] #footer {
+  background: linear-gradient(135deg, #100718 0%, #1d0e2e 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
