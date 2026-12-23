@@ -6,7 +6,7 @@
   --font-color: #2e1a42;
   --theme-color: #6a2c91;
   --imperial-gold: #d4af37;
-  --mark-bg: rgba(27, 9, 46, .32);
+  --mark-bg: rgba(27, 9, 46, .20);
 }
 
 body {
@@ -36,8 +36,8 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 160px;
-  background: linear-gradient(to bottom, transparent, rgba(244, 238, 249, .85));
+  height: 110px;
+  background: linear-gradient(to bottom, transparent, rgba(244, 238, 249, .65));
   pointer-events: none;
 }
 
@@ -105,14 +105,51 @@ body {
   transform: scale(1.045);
 }
 
+.recent-post-item .article-title,
 .recent-post-item .post-title {
   color: #3b115c;
   font-weight: 650;
   letter-spacing: .02em;
 }
 
+.recent-post-item .article-title:hover,
 .recent-post-item .post-title:hover {
   color: #8b3fb8;
+}
+
+/* 首页文章卡片：横向左图右文，首屏信息更紧凑 */
+@media (min-width: 768px) {
+  #recent-posts .recent-post-item {
+    display: flex;
+    align-items: stretch;
+    min-height: 206px;
+  }
+
+  #recent-posts .recent-post-item .post_cover {
+    flex: 0 0 290px;
+    width: 290px;
+    height: auto;
+    min-height: 206px;
+    border-radius: 14px 0 0 14px;
+  }
+
+  #recent-posts .recent-post-item .recent-post-info {
+    flex: 1 1 auto;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 26px;
+  }
+
+  #recent-posts .recent-post-item .recent-post-info > .article-title {
+    font-size: 1.22em;
+    line-height: 1.45;
+  }
+
+  #recent-posts .recent-post-item .content {
+    margin-top: 10px;
+  }
 }
 
 .post-meta, .article-meta {
@@ -236,6 +273,7 @@ body {
   background: linear-gradient(to bottom, transparent, rgba(20, 11, 31, .9));
 }
 
+[data-theme='dark'] .recent-post-item .article-title,
 [data-theme='dark'] .recent-post-item .post-title,
 [data-theme='dark'] #article-container h2,
 [data-theme='dark'] #article-container h3,
