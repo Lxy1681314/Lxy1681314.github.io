@@ -21,7 +21,13 @@ body {
 }
 
 #page-header.full_page {
+  height: 540px;
   background-position: center 42%;
+  background-attachment: scroll;
+}
+
+@media (max-width: 767px) {
+  #page-header.full_page { height: 440px; }
 }
 
 #page-header.full_page:after {
