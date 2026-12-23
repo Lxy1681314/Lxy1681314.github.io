@@ -117,41 +117,6 @@ body {
   color: #8b3fb8;
 }
 
-/* 首页文章卡片：横向左图右文，首屏信息更紧凑 */
-@media (min-width: 768px) {
-  #recent-posts .recent-post-item {
-    display: flex;
-    align-items: stretch;
-    min-height: 206px;
-  }
-
-  #recent-posts .recent-post-item .post_cover {
-    flex: 0 0 290px;
-    width: 290px;
-    height: auto;
-    min-height: 206px;
-    border-radius: 14px 0 0 14px;
-  }
-
-  #recent-posts .recent-post-item .recent-post-info {
-    flex: 1 1 auto;
-    width: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 18px 26px;
-  }
-
-  #recent-posts .recent-post-item .recent-post-info > .article-title {
-    font-size: 1.22em;
-    line-height: 1.45;
-  }
-
-  #recent-posts .recent-post-item .content {
-    margin-top: 10px;
-  }
-}
-
 .post-meta, .article-meta {
   color: #7b6590;
 }
