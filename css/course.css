@@ -157,9 +157,12 @@ body {
 }
 
 /* ---------- 侧栏与作者卡 ---------- */
-.card-info-avatar img {
+.card-info-avatar img,
+.card-info .avatar-img img,
+#sidebar .avatar-img img {
   border: 3px solid var(--imperial-gold);
-  box-shadow: 0 0 0 4px rgba(212, 175, 55, .14);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, .18), 0 6px 18px rgba(59, 17, 92, .16);
+  object-fit: cover;
 }
 
 .author-info-name {
